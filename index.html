@@ -12,6 +12,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -39,7 +40,7 @@ header p {
 
 nav {
     background: #174653;
-    padding: 17px;
+    padding: 15px;
     text-align: center;
 }
 
@@ -51,7 +52,7 @@ nav a {
 }
 
 .hero {
-    padding: 55px 20px;
+    padding: 45px 20px;
     text-align: center;
     background: #dceef0;
 }
@@ -68,13 +69,13 @@ nav a {
 }
 
 .container {
-    padding: 40px 20px;
+    padding: 35px 20px;
 }
 
 .container h2 {
     text-align: center;
     color: #174653;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
     font-size: 28px;
 }
 
@@ -93,11 +94,6 @@ nav a {
     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     text-align: center;
     padding-bottom: 25px;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-6px);
 }
 
 .card img {
@@ -119,14 +115,12 @@ nav a {
 .btn {
     display: inline-block;
     margin-top: 18px;
-    padding: 12px 25px;
+    padding: 11px 22px;
     background: #e6a900;
     color: #172d34;
-    border: none;
+    text-decoration: none;
     border-radius: 7px;
     font-weight: bold;
-    cursor: pointer;
-    font-size: 15px;
 }
 
 .btn:hover {
@@ -134,71 +128,33 @@ nav a {
     color: white;
 }
 
-/* POPUP DESIGN */
-
-.popup {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-}
-
-.popup-content {
-    background: white;
-    width: 100%;
-    max-width: 650px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 18px;
+.details {
+    max-width: 900px;
+    margin: 40px auto;
     padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     text-align: center;
-    position: relative;
-    animation: appear 0.3s ease;
+    scroll-margin-top: 20px;
 }
 
-@keyframes appear {
-    from {
-        transform: scale(0.8);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-.popup-content img {
+.details img {
     width: 100%;
-    height: 260px;
+    max-width: 550px;
+    height: 280px;
     object-fit: cover;
     border-radius: 12px;
-    margin: 15px 0;
+    margin: 20px 0;
 }
 
-.popup-content h2 {
+.details h2 {
     color: #174653;
-    margin: 10px 0;
+    margin-bottom: 15px;
 }
 
-.popup-content p {
+.details p {
     line-height: 1.8;
-    text-align: justify;
-    font-size: 16px;
-}
-
-.close-btn {
-    background: #d93636;
-    color: white;
-    border: none;
-    padding: 11px 25px;
-    border-radius: 7px;
-    font-size: 15px;
-    cursor: pointer;
-    margin-top: 20px;
 }
 
 footer {
@@ -207,21 +163,6 @@ footer {
     text-align: center;
     padding: 25px;
     margin-top: 40px;
-}
-
-@media(max-width:600px) {
-    header h1 {
-        font-size: 30px;
-    }
-
-    nav a {
-        margin: 6px;
-        font-size: 14px;
-    }
-
-    .popup-content img {
-        height: 190px;
-    }
 }
 
 </style>
@@ -259,43 +200,7 @@ footer {
 <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800">
 <h3>Wear Seat Belt</h3>
 <p>Always wear a seat belt while travelling in a car.</p>
-<button class="btn" onclick="openPopup('seatbelt')">Explore More</button>
+<a href="#seatbelt" class="btn">Explore More</a>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800">
-<h3>Follow Speed Limit</h3>
-<p>Maintain a safe speed and follow speed limits.</p>
-<button class="btn" onclick="openPopup('speed')">Explore More</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800">
-<h3>Avoid Mobile Phones</h3>
-<p>Never use a mobile phone while driving.</p>
-<button class="btn" onclick="openPopup('mobile')">Explore More</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800">
-<h3>Wear Helmet</h3>
-<p>Always wear a proper helmet while riding a two-wheeler.</p>
-<button class="btn" onclick="openPopup('helmet')">Explore More</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800">
-<h3>Follow Traffic Signals</h3>
-<p>Obey traffic lights and road signs.</p>
-<button class="btn" onclick="openPopup('signals')">Explore More</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800">
-<h3>Avoid Drunk Driving</h3>
-<p>Never drive after consuming alcohol.</p>
-<button class="btn" onclick="openPopup('driving')">Explore More</button>
-</div>
-
-</div>
-</section>
