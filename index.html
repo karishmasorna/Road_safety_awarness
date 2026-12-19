@@ -12,7 +12,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 body {
@@ -40,7 +39,7 @@ header p {
 
 nav {
     background: #174653;
-    padding: 15px;
+    padding: 17px;
     text-align: center;
 }
 
@@ -52,7 +51,7 @@ nav a {
 }
 
 .hero {
-    padding: 45px 20px;
+    padding: 55px 20px;
     text-align: center;
     background: #dceef0;
 }
@@ -69,13 +68,13 @@ nav a {
 }
 
 .container {
-    padding: 35px 20px;
+    padding: 40px 20px;
 }
 
 .container h2 {
     text-align: center;
     color: #174653;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
     font-size: 28px;
 }
 
@@ -94,6 +93,11 @@ nav a {
     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     text-align: center;
     padding-bottom: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
 }
 
 .card img {
@@ -115,12 +119,14 @@ nav a {
 .btn {
     display: inline-block;
     margin-top: 18px;
-    padding: 11px 22px;
+    padding: 12px 25px;
     background: #e6a900;
     color: #172d34;
-    text-decoration: none;
+    border: none;
     border-radius: 7px;
     font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
 }
 
 .btn:hover {
@@ -128,33 +134,71 @@ nav a {
     color: white;
 }
 
-.details {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    text-align: center;
-    scroll-margin-top: 20px;
+/* POPUP DESIGN */
+
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
 }
 
-.details img {
+.popup-content {
+    background: white;
     width: 100%;
-    max-width: 550px;
-    height: 280px;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-content img {
+    width: 100%;
+    height: 260px;
     object-fit: cover;
     border-radius: 12px;
-    margin: 20px 0;
+    margin: 15px 0;
 }
 
-.details h2 {
+.popup-content h2 {
     color: #174653;
-    margin-bottom: 15px;
+    margin: 10px 0;
 }
 
-.details p {
+.popup-content p {
     line-height: 1.8;
+    text-align: justify;
+    font-size: 16px;
+}
+
+.close-btn {
+    background: #d93636;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 20px;
 }
 
 footer {
@@ -163,6 +207,21 @@ footer {
     text-align: center;
     padding: 25px;
     margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        margin: 6px;
+        font-size: 14px;
+    }
+
+    .popup-content img {
+        height: 190px;
+    }
 }
 
 </style>
@@ -200,113 +259,43 @@ footer {
 <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800">
 <h3>Wear Seat Belt</h3>
 <p>Always wear a seat belt while travelling in a car.</p>
-<a href="#seatbelt" class="btn">Explore More</a>
+<button class="btn" onclick="openPopup('seatbelt')">Explore More</button>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800">
 <h3>Follow Speed Limit</h3>
 <p>Maintain a safe speed and follow speed limits.</p>
-<a href="#speed" class="btn">Explore More</a>
+<button class="btn" onclick="openPopup('speed')">Explore More</button>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800">
 <h3>Avoid Mobile Phones</h3>
 <p>Never use a mobile phone while driving.</p>
-<a href="#mobile" class="btn">Explore More</a>
+<button class="btn" onclick="openPopup('mobile')">Explore More</button>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800">
 <h3>Wear Helmet</h3>
 <p>Always wear a proper helmet while riding a two-wheeler.</p>
-<a href="#helmet" class="btn">Explore More</a>
+<button class="btn" onclick="openPopup('helmet')">Explore More</button>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800">
 <h3>Follow Traffic Signals</h3>
 <p>Obey traffic lights and road signs.</p>
-<a href="#signals" class="btn">Explore More</a>
+<button class="btn" onclick="openPopup('signals')">Explore More</button>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800">
 <h3>Avoid Drunk Driving</h3>
 <p>Never drive after consuming alcohol.</p>
-<a href="#driving" class="btn">Explore More</a>
+<button class="btn" onclick="openPopup('driving')">Explore More</button>
 </div>
 
 </div>
 </section>
-
-<!-- EXPLORE MORE DETAILS -->
-
-<section class="details" id="seatbelt">
-<h2>WEAR SEAT BELT</h2>
-<img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800">
-<p>
-Seat belts protect drivers and passengers.
-Always wear your seat belt before starting the vehicle.
-It helps reduce the risk of serious injuries during accidents.
-</p>
-</section>
-
-<section class="details" id="speed">
-<h2>FOLLOW SPEED LIMIT</h2>
-<img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800">
-<p>
-Speeding is dangerous.
-Always maintain a safe speed according to road conditions.
-Following speed limits helps prevent road accidents.
-</p>
-</section>
-
-<section class="details" id="mobile">
-<h2>AVOID MOBILE PHONES</h2>
-<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800">
-<p>
-Using mobile phones while driving causes distraction.
-Keep your phone away and concentrate on the road.
-Safe driving requires full attention.
-</p>
-</section>
-
-<section class="details" id="helmet">
-<h2>WEAR HELMET</h2>
-<img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800">
-<p>
-Always wear a certified helmet while riding a two-wheeler.
-Fasten the helmet properly to protect your head.
-</p>
-</section>
-
-<section class="details" id="signals">
-<h2>FOLLOW TRAFFIC SIGNALS</h2>
-<img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800">
-<p>
-Follow all traffic signals and road signs.
-Stop at red, get ready at yellow and proceed at green
-when the road is clear.
-</p>
-</section>
-
-<section class="details" id="driving">
-<h2>AVOID DRUNK DRIVING</h2>
-<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800">
-<p>
-Never drive after consuming alcohol.
-It affects concentration and decision-making.
-Always choose a safe way to travel.
-</p>
-</section>
-
-<footer id="contact">
-<h3>ROAD SAFETY AWARENESS</h3>
-<p>Be Responsible. Follow Rules. Save Lives.</p>
-<p>© 2026 Road Safety Awareness</p>
-</footer>
-
-</body>
-</html>
