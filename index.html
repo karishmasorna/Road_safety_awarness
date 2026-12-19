@@ -1,247 +1,505 @@
-<!DOCTYPE html>
+<    <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Road Safety Rules</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            color: #222;
-        }
+    <title>Road Safety Awareness</title>
 
-        header {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 32px;
-        }
-
-        header p {
-            font-size: 18px;
-        }
-
-        .rules-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            padding: 30px;
-        }
-
-        .rule-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-
-        .rule-card h2 {
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .rule-card p {
-            font-size: 15px;
-            line-height: 1.5;
-        }
-
-        .explore-btn {
-            background: #007bff;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 15px;
-            margin-top: 10px;
-        }
-
-        .explore-btn:hover {
-            background: #0056b3;
-        }
-
-        .info {
-            display: none;
-            margin-top: 15px;
-            padding: 12px;
-            background: #eef6ff;
-            border-radius: 8px;
-            text-align: left;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 18px;
-        }
-
-        @media (max-width: 900px) {
-            .rules-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .rules-container {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-    <h1>🚦 Road Safety Rules</h1>
-    <p>Follow the rules, Stay Safe, Save Lives</p>
+<header class="header">
+
+    <div class="logo">🚦 ROAD SAFETY</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#rules">Safety Rules</a>
+        <a href="#about">About</a>
+    </nav>
+
 </header>
 
-<div class="rules-container">
 
-    <!-- Rule 1 -->
-    <div class="rule-card">
-        <h2>🚫 Don't Drink and Drive</h2>
-        <p>Never drive after consuming alcohol.</p>
-        <button class="explore-btn" onclick="showInfo('info1')">
-            Explore More
-        </button>
-        <div class="info" id="info1">
-            Alcohol reduces concentration and reaction time.
-            Always choose a safe alternative instead of driving after drinking.
-        </div>
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            ROAD SAFETY
+            <span>AWARENESS</span>
+        </h1>
+
+        <p>
+            Follow the Rules, Stay Safe, Save Lives.
+            Your Safety is Our Priority!
+        </p>
+
+        <a href="#rules" class="hero-btn">
+            Explore Safety Rules
+        </a>
+
     </div>
 
-    <!-- Rule 2 -->
-    <div class="rule-card">
-        <h2>🚶 Use Pedestrian Crossing</h2>
-        <p>Always use a pedestrian crossing while crossing the road.</p>
-        <button class="explore-btn" onclick="showInfo('info2')">
-            Explore More
-        </button>
-        <div class="info" id="info2">
-            Pedestrian crossings provide a safer place to cross the road.
-            Wait for vehicles to stop before crossing.
-        </div>
+    <div class="hero-image">
+        🚗
     </div>
 
-    <!-- Rule 3 -->
-    <div class="rule-card">
-        <h2>👀 Look Both Sides</h2>
-        <p>Look left and right before crossing the road.</p>
-        <button class="explore-btn" onclick="showInfo('info3')">
-            Explore More
-        </button>
-        <div class="info" id="info3">
-            Stop at the roadside, look both ways and cross only when
-            the road is clear.
-        </div>
+</section>
+
+
+<section class="rules-section" id="rules">
+
+    <h2>Important Road Safety Rules</h2>
+
+    <p class="subtitle">
+        Learn the rules and make every journey safe.
+    </p>
+
+    <div class="card-container" id="cardContainer">
+
     </div>
 
-    <!-- Rule 4 -->
-    <div class="rule-card">
-        <h2>🚗 Don't Overtake</h2>
-        <p>Avoid dangerous and unnecessary overtaking.</p>
-        <button class="explore-btn" onclick="showInfo('info4')">
-            Explore More
-        </button>
-        <div class="info" id="info4">
-            Overtaking in unsafe areas can cause collisions.
-            Follow road markings and signs.
-        </div>
-    </div>
+</section>
 
-    <!-- Rule 5 -->
-    <div class="rule-card">
-        <h2>⚡ Follow Speed Limit</h2>
-        <p>Always follow the posted speed limit.</p>
-        <button class="explore-btn" onclick="showInfo('info5')">
-            Explore More
-        </button>
-        <div class="info" id="info5">
-            Keeping within the speed limit gives you more time
-            to react to unexpected situations.
-        </div>
-    </div>
 
-    <!-- Rule 6 -->
-    <div class="rule-card">
-        <h2>🪢 Wear Seat Belt</h2>
-        <p>Always wear your seat belt while travelling in a car.</p>
-        <button class="explore-btn" onclick="showInfo('info6')">
-            Explore More
-        </button>
-        <div class="info" id="info6">
-            Seat belts help reduce the risk of serious injury
-            during sudden stops or crashes.
-        </div>
-    </div>
+<section class="about" id="about">
 
-    <!-- Rule 7 -->
-    <div class="rule-card">
-        <h2>🍺 Avoid Alcohol</h2>
-        <p>Stay away from alcohol when you need to drive.</p>
-        <button class="explore-btn" onclick="showInfo('info7')">
-            Explore More
-        </button>
-        <div class="info" id="info7">
-            Drinking alcohol can affect judgment, coordination
-            and reaction time. Never mix drinking with driving.
-        </div>
-    </div>
+    <h2>About Road Safety</h2>
 
-    <!-- Rule 8 -->
-    <div class="rule-card">
-        <h2>🪖 Wear Helmet</h2>
-        <p>Always wear a properly fitted helmet while riding.</p>
-        <button class="explore-btn" onclick="showInfo('info8')">
-            Explore More
-        </button>
-        <div class="info" id="info8">
-            A properly fitted helmet helps protect the head
-            during a motorcycle or scooter crash.
-        </div>
-    </div>
+    <p>
+        Road safety is everyone's responsibility.
+        Following traffic rules helps prevent accidents
+        and protects drivers, passengers and pedestrians.
+        Always stay alert and travel safely.
+    </p>
 
-    <!-- Rule 9 -->
-    <div class="rule-card">
-        <h2>🚦 Follow Traffic Rules</h2>
-        <p>Obey traffic signals, signs and road regulations.</p>
-        <button class="explore-btn" onclick="showInfo('info9')">
-            Explore More
-        </button>
-        <div class="info" id="info9">
-            Follow traffic lights, road signs, lane markings
-            and other applicable traffic rules.
-        </div>
-    </div>
+</section>
 
-</div>
 
 <footer>
-    <p>© 2026 Road Safety Awareness | Stay Alert • Stay Safe</p>
+
+    <p>
+        © 2026 Road Safety Awareness |
+        Stay Alert • Stay Safe
+    </p>
+
 </footer>
 
-<script>
-    function showInfo(id) {
-        let info = document.getElementById(id);
 
-        if (info.style.display === "block") {
-            info.style.display = "none";
-        } else {
-            info.style.display = "block";
-        }
-    }
-</script>
+<script src="script.js"></script>
 
 </body>
-</html>
+</html>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f8fb;
+    color: #222;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #102a43;
+    color: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 400px;
+    background: linear-gradient(
+        120deg,
+        #d9f0ff,
+        #ffffff
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 8%;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    color: #102a43;
+    line-height: 1.3;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #ff8c00;
+}
+
+.hero-content p {
+    margin: 20px 0;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #ff8c00;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-btn:hover {
+    background: #e67700;
+}
+
+.hero-image {
+    font-size: 140px;
+    animation: moveCar 2s infinite alternate;
+}
+
+@keyframes moveCar {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(15px);
+    }
+}
+
+/* RULES SECTION */
+
+.rules-section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.rules-section h2 {
+    font-size: 32px;
+    color: #102a43;
+}
+
+.subtitle {
+    margin: 15px 0 35px;
+    color: #555;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #102a43;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* EXPLORE BUTTON */
+
+.explore-btn {
+    background: #ff8c00;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.explore-btn:hover {
+    background: #102a43;
+}
+
+/* EXPANDED IMAGE */
+
+.extra-content {
+    display: none;
+    padding: 0 20px 20px;
+    animation: showContent 0.4s ease;
+}
+
+.extra-content img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.extra-content p {
+    line-height: 1.6;
+}
+
+.extra-content.show {
+    display: block;
+}
+
+@keyframes showContent {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ABOUT */
+
+.about {
+    padding: 55px 10%;
+    background: #dceef7;
+    text-align: center;
+}
+
+.about h2 {
+    color: #102a43;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        font-size: 100px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+}const rules = [
+
+{
+    title: "🚫 Don't Drink and Drive",
+    description: "Never drive after consuming alcohol.",
+    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d",
+    info: "Alcohol affects concentration, coordination and reaction time. Never drive after drinking. Always choose a safe way to travel."
+},
+
+{
+    title: "🚶 Use Pedestrian Crossing",
+    description: "Always use a pedestrian crossing.",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455",
+    info: "Always use designated pedestrian crossings. Wait for vehicles to stop and cross carefully."
+},
+
+{
+    title: "👀 Look Both Sides",
+    description: "Look left and right before crossing.",
+    image: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8",
+    info: "Stop at the roadside. Look both ways and cross only when the road is clear."
+},
+
+{
+    title: "🚗 Don't Overtake",
+    description: "Avoid dangerous and unnecessary overtaking.",
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+    info: "Follow road markings and traffic signs. Never overtake in unsafe areas."
+},
+
+{
+    title: "⚡ Follow Speed Limit",
+    description: "Always follow the posted speed limit.",
+    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7",
+    info: "Following speed limits helps drivers control their vehicles and respond safely to unexpected situations."
+},
+
+{
+    title: "🪢 Wear Seat Belt",
+    description: "Always wear your seat belt while travelling.",
+    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d",
+    info: "Seat belts help protect passengers and reduce the risk of serious injuries during sudden stops or crashes."
+},
+
+{
+    title: "🍺 Avoid Alcohol",
+    description: "Stay away from alcohol when driving.",
+    image: "https://images.unsplash.com/photo-1489824904134-891ab64532f1",
+    info: "Driving requires full concentration. Never mix alcohol and driving."
+},
+
+{
+    title: "🪖 Wear Helmet",
+    description: "Always wear a properly fitted helmet.",
+    image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39",
+    info: "A properly fitted and securely fastened helmet helps protect your head while riding a two-wheeler."
+},
+
+{
+    title: "🚦 Follow Traffic Rules",
+    description: "Obey traffic signals and road signs.",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455",
+    info: "Follow traffic lights, road signs, lane markings and applicable traffic regulations."
+}
+
+];
+
+const container = document.getElementById("cardContainer");
+
+rules.forEach((rule, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+
+        <div class="card-content">
+
+            <h3>${rule.title}</h3>
+
+            <p>${rule.description}</p>
+
+            <button
+                class="explore-btn"
+                aria-expanded="false"
+                aria-controls="extra-${index}"
+                onclick="toggleExplore(${index}, this)">
+
+                Explore More
+
+            </button>
+
+        </div>
+
+        <div class="extra-content" id="extra-${index}">
+
+            <img
+                src="${rule.image}"
+                alt="${rule.title}"
+                loading="lazy">
+
+            <p>${rule.info}</p>
+
+        </div>
+
+    `;
+
+    container.appendChild(card);
+
+});
+
+
+function toggleExplore(index, button) {
+
+    const content = document.getElementById(
+        "extra-" + index
+    );
+
+    const isOpen = content.classList.toggle("show");
+
+    button.innerText = isOpen
+        ? "Show Less"
+        : "Explore More";
+
+    button.setAttribute(
+        "aria-expanded",
+        isOpen
+    );
+
+}
